@@ -1,0 +1,16 @@
+[package]
+name = "nyvela-fat"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+
+[dependencies]
+lamfat = { version = "0.4.2", default-features = false, features = ["lfn", "unicode"] }
+log = { version = "0.4", features = ["release_max_level_off"] }
+
+[profile.release]
+panic = "abort"
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = "debuginfo"
