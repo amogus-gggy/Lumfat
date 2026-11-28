@@ -15,5 +15,5 @@ SECTIONS
   /DISCARD/ : { *(.eh_frame*) *(.comment*) *(.note*) }
 }
 
-ASSERT(_start == 0x500000, "entry must be at Nyvela's exec load address")
+ASSERT(_start == 0x500000, "entry must be at Lumen's exec load address")
 ASSERT(SIZEOF(.rela.dyn) == 0, "flat image cannot contain runtime relocations")

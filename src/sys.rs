@@ -2,7 +2,7 @@ use core::arch::asm;
 
 fn syscall(number: usize, a: usize, b: usize, c: usize) -> usize {
     let result;
-    // Nyvela restores the general-purpose registers other than RAX.
+    // Lumen restores the general-purpose registers other than RAX.
     unsafe {
         asm!("int 0x80", inlateout("rax") number => result,
              in("rdi") a, in("rsi") b, in("rdx") c, in("r10") 0usize,

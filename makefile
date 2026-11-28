@@ -9,7 +9,7 @@ all: $(BUILD)/fat.bin
 
 $(BUILD)/fat.elf: $(wildcard src/*.rs) Cargo.toml Cargo.lock linker.ld makefile
 	RUSTFLAGS="$(RUSTFLAGS)" $(CARGO) build --locked --release --target $(ARCH) --target-dir $(BUILD)/cargo
-	cp $(BUILD)/cargo/$(ARCH)/release/nyvela-fat $@
+	cp $(BUILD)/cargo/$(ARCH)/release/lumen-fat $@
 
 $(BUILD)/fat.bin: $(BUILD)/fat.elf
 	$(OBJCOPY) -O binary --set-section-flags .bss=alloc,load,contents $< $@
