@@ -1,6 +1,6 @@
-# Nyvfat
+# Lumfat
 
-Nyvfat reads and writes a FAT32 volume through Lumen's userspace NVMe block
+Lumfat reads and writes a FAT32 volume through Lumen's userspace NVMe block
 service. It supports directories, long filenames, and files created by tools
 such as mtools. It uses the first NVMe namespace, with the FAT32 volume at
 LBA 0.
@@ -21,7 +21,7 @@ make fat-image
 make run QEMU_NVME_IMAGE=build/fat32.img
 ```
 
-Run `run fat` at the Lumen shell. Inside Nyvfat, use these commands.
+Run `run fat` at the Lumen shell. Inside Lumfat, use these commands.
 
 | Command | Effect |
 | --- | --- |
@@ -32,5 +32,5 @@ Run `run fat` at the Lumen shell. Inside Nyvfat, use these commands.
 | `exit` | Unmount the volume and return to Lumen |
 
 Use quotes around paths with spaces in `write`, for example
-`write "docs/Long Name.txt" Hello`. Exit Nyvfat before detaching the disk or
+`write "docs/Long Name.txt" Hello`. Exit Lumfat before detaching the disk or
 opening its image with a host filesystem tool.

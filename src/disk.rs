@@ -15,7 +15,7 @@ pub(crate) struct Disk<'a> {
 
 impl<'a> Disk<'a> {
     pub(crate) fn open(message: &'a mut [u8; HEADER + MAX_BLOCK]) -> Result<Self, ()> {
-        // Nyvd's GET_TID request is a one-byte opcode followed by a 64-byte path.
+        // Lumd's GET_TID request is a one-byte opcode followed by a 64-byte path.
         let mut lookup = [0; 65];
         lookup[1..11].copy_from_slice(b"/bin/nvmed");
         let mut response = [0; 8];
